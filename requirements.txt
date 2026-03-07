@@ -1,5 +1,5 @@
 
-torch==2.4.1+cu118
+torch==2.10.0
 torchvision==0.19.1+cu118
 
 numpy==2.1.2
