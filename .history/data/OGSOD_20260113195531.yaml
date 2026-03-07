@@ -1,0 +1,9 @@
+
+train:  /mnt/data/zxy/dataset/ogsod/OGSOD_train.txt  # 16551 images
+val:  /mnt/data/zxy/dataset/ogsod/OGSOD_trainval.txt # 4952 images
+#"D:\wan\BaiduNetdiskDownload\RGBT\VEDAI\VEDAI_infrared_val.txt"
+# number of classes
+nc: 3
+
+# class names
+names: ['bridage', 'harbor', 'oil tank']
