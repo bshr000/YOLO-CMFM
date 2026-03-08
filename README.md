@@ -1,8 +1,10 @@
 # YOLO-CMFM
+## 基于边缘引导与门控交叉注意力的可见光-SAR多模态目标检测方法
 
-基于 **Ultralytics YOLO** 的 RGBT（可见光-红外）多模态目标检测改进实现，包含 CMFM/HybridFusion 等融合模块，并提供训练、验证、推理与模型速度统计脚本。
+本仓库是本人论文 **YOLO-CMFM** 的官方实现，完整复现了论文提出的网络结构、训练流程与实验配置。
 
-> 当前实现基于 YOLOv11 双分支思路，参考了 YOLO-RGBT 与相关开源实践。
+> **论文核心创新**：提出以跨模态融合模块 **CMFM** 为核心的双分支检测框架。  
+> CMFM 由 **LEGA**、**BCA** 与 **CGG** 三个子模块协同构成，在跨模态特征对齐与互补信息利用中引入边缘引导与门控交叉注意力机制，从而有效提升复杂场景下的检测性能与鲁棒性。更多技术细节请参见论文正文。
 
 ---
 
@@ -42,8 +44,6 @@ YOLO-CMFM
 ## 环境配置
 
 ```bash
-conda create -n yolo11 python=3.10 -y
-conda activate yolo11
 pip install -r requirements.txt
 ```
 
