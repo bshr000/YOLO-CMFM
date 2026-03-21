@@ -15,7 +15,7 @@ requests==2.32.3
 psutil==5.9.0
 py-cpuinfo==9.0.0
 
-ultralytics==8.3.12
+ultralytics==8.4.24
 ultralytics-thop==2.0.9
 timm==1.0.15
 einops==0.8.0
