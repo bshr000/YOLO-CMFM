@@ -1,30 +1,56 @@
+import argparse
+import sys
 import warnings
-warnings.filterwarnings('ignore')
+from pathlib import Path
 
-import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '.')))
+warnings.filterwarnings("ignore")
 
-from ultralytics import YOLO
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 
-if __name__ == '__main__':
-    model = YOLO('E:\zpersonal\Github\YOLO-CMFM\YOLO-CMFM\multimodels/11s-hybridfusion-CMFM_lega_cross_gate2.yaml')
-    # model.info(True,True)
-    # model.load('yolov8n.pt') # loading pretrain weights
-    model.train(data=R'E:\zpersonal\Github\YOLO-CMFM\YOLO-CMFM\data\OGSOD.yaml',
-                project='runs/train',
-                name='yolo11s-hybridfusion-CMFM-400-test',
-                device='0',
-                cache=False,
-                imgsz=640,
-                epochs=1000,
-                batch=16,
-                close_mosaic=10,
-                workers=2,
-                optimizer='SGD',  # using SGD
-                # lr0=0.002,
-                # resume='', # last.pt path
-                # amp=False, # close amp
-                # fraction=0.2,
-                use_simotm="RGBT",
-                channels=4,
-                )
+
+def parse_args():
+    """Parse command-line arguments for YOLO-CMFM training."""
+    parser = argparse.ArgumentParser(description="Train YOLO-CMFM on a visible-SAR dataset.")
+    parser.add_argument(
+        "--model",
+        type=Path,
+        default=ROOT / "multimodels" / "11s-hybridfusion-CMFM_lega_cross_gate2.yaml",
+        help="Model YAML configuration path.",
+    )
+    parser.add_argument(
+        "--data",
+        type=Path,
+        default=ROOT / "data" / "OGSOD.yaml",
+        help="Dataset YAML configuration path.",
+    )
+    parser.add_argument("--device", default="0", help="CUDA device such as 0 or 0,1; use cpu for CPU training.")
+    parser.add_argument("--epochs", type=int, default=400, help="Number of training epochs.")
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+
+    from ultralytics import YOLO
+
+    model = YOLO(str(args.model))
+    model.train(
+        data=str(args.data),
+        project="runs/train",
+        name=f"yolo11s-hybridfusion-CMFM-{args.epochs}",
+        device=args.device,
+        cache=False,
+        imgsz=640,
+        epochs=args.epochs,
+        batch=16,
+        close_mosaic=10,
+        workers=2,
+        optimizer="SGD",
+        use_simotm="RGBT",
+        channels=4,
+    )
+
+
+if __name__ == "__main__":
+    main()

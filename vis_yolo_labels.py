@@ -1,20 +1,22 @@
+import argparse
 import os
-import cv2
-import numpy as np
+from pathlib import Path
 
-# ================== 配置区域 ==================
-IMG_DIR = "/mnt/data/zxy/YOLOv11-RGBT-vedai/heatmap/images/infrared"
-LABEL_DIR = "/mnt/data/zxy/YOLOv11-RGBT-vedai/heatmap/labels/infrared"
-SAVE_DIR = "/mnt/data/zxy/YOLOv11-RGBT-vedai/heatmap/images/vis_infrared"   # 输出可视化标注的目录
 
-# 如果你有类别名字，可以在这里填上；否则用 class_0, class_1 ...
+ROOT = Path(__file__).resolve().parent
+
+# 类别名字，可以在这里填上；否则用 class_0, class_1 ...
 CLASS_NAMES = None
 # 例如：
 # CLASS_NAMES = ["car", "truck", "plane", "ship", "tank", "harbor", ...]
-# ============================================
 
-os.makedirs(SAVE_DIR, exist_ok=True)
-np.random.seed(0)
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Visualize YOLO labels on dataset images.")
+    parser.add_argument("--images", default=str(ROOT / "datasets/OGSOD/images/infrared"), help="Input image directory.")
+    parser.add_argument("--labels", default=str(ROOT / "datasets/OGSOD/labels/infrared"), help="YOLO label directory.")
+    parser.add_argument("--output", default=str(ROOT / "runs/label-visualization"), help="Output directory.")
+    return parser.parse_args()
 
 
 def get_class_names(max_cls_id):
@@ -29,7 +31,7 @@ def get_class_names(max_cls_id):
 
 # def generate_colors(num_classes):
 #     """
-#     为每个类别生成一个固定颜色（与之前脚本的生成方式一致）
+#     为每个类别生成一个固定颜色
 #     """
 #     colors = np.random.uniform(0, 255, size=(num_classes, 3)).astype(int)
 #     return colors
@@ -122,12 +124,29 @@ def yolo_to_xyxy(boxes, img_w, img_h):
 
 
 def main():
+    args = parse_args()
+
+    global cv2, np
+    import cv2
+    import numpy as np
+
+    np.random.seed(0)
+    img_dir = args.images
+    label_dir = args.labels
+    save_dir = args.output
+
+    if not os.path.isdir(img_dir):
+        raise FileNotFoundError(f"图像目录不存在: {img_dir}")
+    if not os.path.isdir(label_dir):
+        raise FileNotFoundError(f"标签目录不存在: {label_dir}")
+    os.makedirs(save_dir, exist_ok=True)
+
     # 先扫一遍，找到最大的类别ID，用来生成 class_names / 颜色
     max_cls_id = -1
-    for name in os.listdir(LABEL_DIR):
+    for name in os.listdir(label_dir):
         if not name.endswith(".txt"):
             continue
-        label_path = os.path.join(LABEL_DIR, name)
+        label_path = os.path.join(label_dir, name)
         boxes = load_yolo_labels(label_path)
         for cls_id, *_ in boxes:
             if cls_id > max_cls_id:
@@ -147,13 +166,13 @@ def main():
     print("===========================================\n")
 
     # 遍历图像，可视化对应标签
-    img_files = [f for f in os.listdir(IMG_DIR)
+    img_files = [f for f in os.listdir(img_dir)
                  if f.lower().endswith((".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"))]
 
     for img_name in img_files:
-        img_path = os.path.join(IMG_DIR, img_name)
+        img_path = os.path.join(img_dir, img_name)
         label_name = os.path.splitext(img_name)[0] + ".txt"
-        label_path = os.path.join(LABEL_DIR, label_name)
+        label_path = os.path.join(label_dir, label_name)
 
         img = cv2.imread(img_path)
         if img is None:
@@ -178,11 +197,11 @@ def main():
                         #    , label_text
                            )
 
-        save_path = os.path.join(SAVE_DIR, img_name)
+        save_path = os.path.join(save_dir, img_name)
         cv2.imwrite(save_path, img)
         print(f"Saved: {save_path}")
 
-    print("全部可视化完成！输出目录：", SAVE_DIR)
+    print("全部可视化完成！输出目录：", save_dir)
 
 
 if __name__ == "__main__":

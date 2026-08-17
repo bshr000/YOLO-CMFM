@@ -79,9 +79,9 @@
 #          f.rename(imgs_path / f.name)  # move image
 #          convert_label(path, lb_path, year, id)  # convert labels to YOLO format
 # train and val data as 1) directory: path/images/, 2) file: path/images.txt, or 3) list: [path1/images/, path2/images/]
-train:  D:/wan/BaiduNetdiskDownload/RGBT/VEDAI/VEDAI_infrared_train.txt  # 16551 images
-val:  D:/wan/BaiduNetdiskDownload/RGBT/VEDAI/VEDAI_infrared_trainval.txt # 4952 images
-#"D:\wan\BaiduNetdiskDownload\RGBT\VEDAI\VEDAI_infrared_val.txt"
+path: VEDAI
+train: VEDAI_infrared_train.txt
+val: VEDAI_infrared_trainval.txt
 # number of classes
 nc: 9
 

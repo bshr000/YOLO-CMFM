@@ -1203,7 +1203,7 @@ class SettingsManager(JSONDict):
         from ultralytics.utils.torch_utils import torch_distributed_zero_first
 
         root = GIT_DIR or Path()
-        datasets_root = (root.parent if GIT_DIR and is_dir_writeable(root.parent) else root).resolve()
+        datasets_root = root.resolve()
 
         self.file = Path(file)
         self.version = version

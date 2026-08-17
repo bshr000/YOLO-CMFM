@@ -11,7 +11,11 @@ using namespace cv;
 
 int main(int argc, char **argv)
 {
-    std::string projectBasePath = "/home/user/ultralytics"; // Set your ultralytics base path
+    if (argc < 3)
+    {
+        std::cerr << "Usage: " << argv[0] << " <model.onnx> <image> [image ...]" << std::endl;
+        return 1;
+    }
 
     bool runOnGPU = true;
 
@@ -24,11 +28,11 @@ int main(int argc, char **argv)
     //
 
     // Note that in this example the classes are hard-coded and 'classes.txt' is a place holder.
-    Inference inf(projectBasePath + "/yolov8s.onnx", cv::Size(640, 640), "classes.txt", runOnGPU);
+    Inference inf(argv[1], cv::Size(640, 640), "classes.txt", runOnGPU);
 
     std::vector<std::string> imageNames;
-    imageNames.push_back(projectBasePath + "/ultralytics/assets/bus.jpg");
-    imageNames.push_back(projectBasePath + "/ultralytics/assets/zidane.jpg");
+    for (int i = 2; i < argc; ++i)
+        imageNames.emplace_back(argv[i]);
 
     for (int i = 0; i < imageNames.size(); ++i)
     {

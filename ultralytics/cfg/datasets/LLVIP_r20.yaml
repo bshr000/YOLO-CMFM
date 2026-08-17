@@ -79,8 +79,9 @@
 #          f.rename(imgs_path / f.name)  # move image
 #          convert_label(path, lb_path, year, id)  # convert labels to YOLO format
 # train and val data as 1) directory: path/images/, 2) file: path/images.txt, or 3) list: [path1/images/, path2/images/]
-train:  E:/BaiduNetdiskDownload/RGB_IF/LLVIP/LLVIP/Exist_train_20.txt  # 16551 images
-val:  E:/BaiduNetdiskDownload/RGB_IF/LLVIP/LLVIP/Exist_trainval_20.txt # 4952 images
+path: LLVIP
+train: Exist_train_20.txt
+val: Exist_trainval_20.txt
 
 # number of classes
 nc: 1

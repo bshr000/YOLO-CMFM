@@ -29,13 +29,15 @@ from ultralytics import YOLO
 from ultralytics.utils.torch_utils import select_device
 from ultralytics.nn.tasks import attempt_load_weights
 
+ROOT = Path(__file__).resolve().parent
+
 def get_weight_size(path):
     stats = os.stat(path)
     return f'{stats.st_size / 1024 / 1024:.1f}'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--weights', type=str, default='/mnt/data/zxy/YOLOv11-RGBT-vedai/train_program_ogsod/runs/train/yolo11m-hybridfusion-CMFM-400-OGSOD/weights/best.pt', help='trained weights path')
+    parser.add_argument('--weights', type=str, default=str(ROOT / 'weights/best.pt'), help='trained weights or model YAML path')
     parser.add_argument('--batch', type=int, default=1, help='total batch size for all GPUs')
     parser.add_argument('--imgs', nargs='+', type=int, default=[640, 640], help='[height, width] image sizes')
     parser.add_argument('--device', default='', help='cuda device, i.e. 0 or 0,1,2,3 or cpu')

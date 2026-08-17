@@ -772,7 +772,7 @@ class TransformerFusionBlock(nn.Module):
         new_fea = self.conv1x1_out(new_fea)
 
         # ------------------------- feature visulization -----------------------#
-        # save_dir = '/home/shen/Chenyf/FLIR-align-3class/feature_save/'
+        # save_dir = "runs/features/"
         # fea_rgb = torch.mean(rgb_fea, dim=1)
         # fea_rgb_CFE = torch.mean(rgb_fea_CFE, dim=1)
         # fea_rgb_new = torch.mean(new_rgb_fea, dim=1)

@@ -79,13 +79,9 @@
 #          f.rename(imgs_path / f.name)  # move image
 #          convert_label(path, lb_path, year, id)  # convert labels to YOLO format
 # train and val data as 1) directory: path/images/, 2) file: path/images.txt, or 3) list: [path1/images/, path2/images/]
-#train:  D:/wan/BaiduNetdiskDownload/LEAF3C/LEAF3C_trainval.txt
-#val:  D:/wan/BaiduNetdiskDownload/LEAF3C/LEAF3C_test.txt
-train:  D:/wan/BaiduNetdiskDownload/BCCD/BCCD_trainval.txt
-val:  D:/wan/BaiduNetdiskDownload/BCCD/BCCD_test.txt
-
-#D:/wan/BaiduNetdiskDownload/SIMD/SIMD/train2017_full_path.txt
-#D:/wan/BaiduNetdiskDownload/SIMD/SIMD/val2017_full_path.txt:
+path: BCCD
+train: BCCD_trainval.txt
+val: BCCD_test.txt
 
 # number of classes
 nc: 3
