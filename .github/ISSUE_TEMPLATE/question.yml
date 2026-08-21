@@ -19,7 +19,7 @@ body:
         - Validation
         - Inference
         - Model weights
-        - Docker
+        - Reproduction
         - Other
     validations:
       required: true

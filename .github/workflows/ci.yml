@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 15
     env:
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
-      YOLO_CONFIG_DIR: ${{ runner.temp }}/Ultralytics
+      YOLO_CONFIG_DIR: /tmp/Ultralytics
       YOLO_VERBOSE: "False"
 
     steps:

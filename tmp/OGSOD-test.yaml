@@ -1,0 +1,6 @@
+# Place the extracted dataset at datasets/OGSOD, or override this value locally.
+train: E:\z\ogsod\OGSOD_train-test.txt
+val: E:\z\ogsod\OGSOD_trainval-test.txt
+
+nc: 3
+names: [bridge, harbor, oil tank]

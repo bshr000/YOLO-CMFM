@@ -20,7 +20,7 @@ body:
         - Training
         - Validation
         - Inference
-        - Docker
+        - CI
         - Other
     validations:
       required: true
