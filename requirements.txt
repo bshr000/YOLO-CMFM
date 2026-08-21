@@ -2,7 +2,7 @@
 # Install PyTorch and TorchVision for your CUDA/CPU platform first.
 # See README.md for tested installation commands.
 
-numpy==2.1.2
+numpy==2.5.2
 scipy==1.14.1
 opencv-python==4.10.0.84
 pillow==10.4.0
